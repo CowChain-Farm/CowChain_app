@@ -10,11 +10,11 @@ import 'core/app_colors.dart';
 import 'core/providers/providers.dart';
 import 'pages/pages.dart';
 
-export 'contracts/contracts.dart';
 export 'core/core.dart';
 export 'helpers/helpers.dart';
 export 'widgets/widgets.dart';
 
+/// Keep in sync with `version` in pubspec.yaml; verified by test/app_version_test.dart.
 const String appVersion = '0.2.4';
 const String storedChainID = 'lineraChainID';
 const String storedRootChainID = 'lineraRootChainID';
@@ -104,7 +104,7 @@ class DApps extends StatelessWidget {
       // * check for LOGIN status based on Platform
       if (kIsWeb || Platform.isWindows) {
         bool? loggedIn = context.read<CowProvider>().isLoggedIn;
-        if (!loggedIn && navPath != '/' && navPath != '/login' && navPath != '/setting') {
+        if (loggedIn != true && navPath != '/' && navPath != '/login' && navPath != '/setting') {
           return '/login';
         }
 
