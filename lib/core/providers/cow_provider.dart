@@ -55,6 +55,7 @@ class CowProvider extends ChangeNotifier {
 
   void userLoggedIn() {
     isLoggedIn = true;
+    notifyListeners();
   }
 
   void updateUserBalance(String balance) {
@@ -79,6 +80,7 @@ class CowProvider extends ChangeNotifier {
     isLoggedIn = false;
     currentEpochTime = 0;
     cows.clear();
+    notifyListeners();
     return true;
   }
 
