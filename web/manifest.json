@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#FF2A00",
   "theme_color": "#FF2A00",
-  "description": "idle game dApps powered by Linera microchains",
+  "description": "Micro Cow idle game powered by Linera microchains",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
