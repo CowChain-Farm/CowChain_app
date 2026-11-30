@@ -1,138 +1,124 @@
-![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)
-![GraphQL](https://img.shields.io/badge/-GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
-![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)
+# Micro Cow — Flutter client
 
-<br>
+[![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
+[![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)](https://graphql.org)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 <div align="center">
-<img src="micro_cow.png" alt="Micro Cow" width="533">
-<p align="center">Smart contract-based idle game built with Flutter and Linera</p>
+  <img src="micro_cow.png" alt="Micro Cow" width="480">
+  <p>A cross-platform client for the Linera Micro Cow idle game.</p>
 </div>
 
-## About Micro Cow
+## Overview
 
-Micro Cow combines Rust-based smart contracts built
-with [Linera](https://linera.io/), and a web app client to
-access the smart contracts functionality built with one of the most popular
-cross-platform
-frameworks, [Flutter](https://flutter.dev).
+Micro Cow is an idle game built on Linera microchains. The game rules live in a Rust contract; this
+repository contains the Flutter client that talks to the contract through a local Linera GraphQL
+service. Web and Windows are the supported targets.
 
-Micro Cow smart contract will cover several capabilities of Linera that
-exist in
-the Devnet,
-which include:
+The client handles wallet configuration, chain selection, application creation and the game UI
+(market, farm, cow cards and settings).
 
-1. Authentication
-2. Cross-Chain Messages
-3. Custom Types
-4. Contract Instantiation
-5. Instantiation Argument
-6. Application Parameters
-7. Channel Subscription
+Other repositories in the [CowChain Farm organization](https://github.com/orgs/CowChain-Farm/repositories):
 
-While the Micro Cow web app will cover the following:
+| Repository | Purpose |
+| --- | --- |
+| `CowChain_app` | This Flutter client |
+| `cowchain-farm-soroban` | Stellar/Soroban contract |
+| `CowChain_alert` | Event notification service |
 
-1. Setting Linera wallet through calls to node service
-2. Calling Linera smart contract function using GraphQL
+## Prerequisites
 
-## Get Started
+- Flutter 3.22.2 and Dart 3.4.3 (see `environment` in [`pubspec.yaml`](pubspec.yaml)).
+- A running Linera node with the GraphQL service enabled (`linera service`).
+- A Linera wallet with a funded chain and the Micro Cow application ID.
 
-This article is specifically about the Flutter web app for Micro Cow.
+```shell
+flutter --version
+flutter doctor
+```
 
-Discussion for **Micro Cow** smart contract is in
-the [Micro Cow Linera repository](https://github.com/hasToDev/micro_cow_linera).
+## Install, run and build
 
-The Micro Cow web app in this repository was developed
-using `Flutter version 3.22.2` and `Dart version 3.4.3`
+```shell
+flutter pub get
+```
 
-## Clone, Run, Build
+Run on a local browser:
 
-1. Clone the repository:
-    ```dart
-    git clone https://github.com/hasToDev/micro_cow_app.git
-    ```
+```shell
+flutter run --web-renderer canvaskit -d web-server --web-port 45454
+```
 
-2. Install all the project dependencies:
-   ```dart
-   flutter pub get
-   ```
-3. Run on local browser (**web-port** is optional between 0-65535):
-   ```dart
-   flutter run --web-renderer canvaskit -d web-server --web-port 45454
-   ```
-4. Generate the release build for **Micro Cow** Web app:
-   ```dart
-   flutter clean
-   flutter pub get
-   flutter build web --web-renderer canvaskit --release
-   ```
+Build a release bundle into `build/web`:
 
-## How to Play
+```shell
+flutter clean
+flutter pub get
+flutter build web --web-renderer canvaskit --release
+```
 
-Before playing **Micro Cow**, make sure the **Linera GraphQL Service** is alive by running command `linera service` on
-your
-terminal.
+## Configuration
 
-1. on Login page, click the **Wallet Setting** to setup your Linera Wallet first.
-2. on Setting page, enter the **GraphQL service address** (it is advisable to use http://127.0.0.1:8080 instead
-   of http://localhost:8080), then click **check** button.
-3. If your **GraphQL service address** is valid, you will see the list of **ChainID** that you can use to play **Micro
-   Cow**, choose one of them.
-4. Don't forget to enter **Application ID** (that you received after deploy the smart contract) and **Root Chain ID**
-   (the **ChainID** that you use to deploy the smart contract).
-5. click **confirm** on Setting page, after finish fill out all the required fields.
-6. Now you can start **Login** to play the game.
-7. Web app will automatically request Micro Cow application, if it doesn't exist in your chain.
-8. Web app will also initialize your account with **10000 LINERA token** if this is the first time you play the game.
-9. This whole initial process could take up to 40 seconds, give or take.
-10. You can Buy your cow at the market using **LINERA token** in your balance.
-11. When buying the cow, choose your Cow name wisely because the name is unique
-    in **Micro Cow**. The cow gender will be assigned randomly by the smart contract.
-12. Feed cow every 6 hours intervals. If you don't feed the cow within 24 hours, the cow will die.
-13. After your cow reaches 3 days of age, you can start selling it back to the market.
-14. Of course, you can choose to keep feeding the cow. As the cow grows, the price increases (or decreases).
-15. The feeding interval plays an essential role in increasing or decreasing your
-    cow's value. As a rule, always feed your cow no more than 18 hours after its
-    last meal.
+Open the **Settings** page and provide:
 
-## Cow Feeding Guides
+| Setting | Description |
+| --- | --- |
+| GraphQL service address | Usually `http://127.0.0.1:8080` |
+| Chain ID | The chain used to play |
+| Root chain ID | The chain where the application was published |
+| Application ID | Returned when the contract was deployed |
 
-The cow's hunger level will increase every 6 hours. Here are the levels of cow
-hunger in **Micro Cow**  every 6 hours since its last feed:
+Use `127.0.0.1` rather than `localhost` where possible. Values are stored locally with
+`shared_preferences`, so they only need to be entered once per browser profile.
 
-1. **Full**, hour *0 - 6*
-   <br>At this level, you don't need to feed the cow.<br><br>
-2. **Hungry**, hour *6 - 12*
-   <br>The cow feels a little hungry, and this is the optimal time to feed the
-   cow.<br> Feeding at this level will
-   increase cow's price by <span style="color:green">0.5%</span>.<br><br>
-3. **Peckish**, hour *12 - 18*
-   <br>Cow hunger grows; feed the cow right now to keep it healthy.<br>Feeding
-   at this level will increase cow's price
-   by <span style="color:green">0.25%</span>.<br><br>
-4. **Famished**, hour *18 - 24*
-   <br>Cow hungers at its peak feed the cow immediately.<br>Feeding at this
-   level will decrease cow's price
-   by <span style="color:red">1%</span>, but the cow will live to see another
-   day.
+## How to play
 
-## Cow Selling Guides
+1. Start `linera service`.
+2. On the login page, choose **Wallet Setting** and fill in the fields above.
+3. Confirm, then log in. The app requests the Micro Cow application if the chain does not have it.
+4. First-time players are initialized with 10,000 LINERA tokens.
+5. Buy a cow from the market. Cow names are unique and gender is assigned by the contract.
+6. Feed every six hours. An unfed cow dies after 24 hours.
+7. After three days, a cow can be sold back to the market.
 
-The cows that we have will be able to be sold after they are 3 days old.
+Initialization can take up to about 40 seconds while the application is created on chain.
 
-If you try to sell a cow that is still underage, **Micro Cow** contract will not
-execute the sale and will only provide
-certain information.
+## Feeding and pricing
 
-Before executing the sale, **Micro Cow** contract will evaluate the cow price
-and ask you to confirm the selling price.
+| Hunger | Time since last feed | Effect if fed now |
+| --- | --- | --- |
+| Full | 0–6 hours | No change |
+| Hungry | 6–12 hours | +0.5% |
+| Peckish | 12–18 hours | +0.25% |
+| Famished | 18–24 hours | −1% |
+
+Cows cannot be sold before they are three days old. The contract returns an appraisal before the
+sale is confirmed.
+
+## Project structure
+
+```text
+assets/graphql/     Query and mutation documents loaded at runtime
+lib/core/           Colors, constants, network client and providers
+lib/helpers/        Dialog and utility helpers
+lib/pages/          Routing targets (login, farm, market, settings, credits)
+lib/widgets/        Reusable UI components
+web/, windows/,
+linux/, android/    Platform runners
+```
+
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for details and [DEPLOYMENT.md](docs/DEPLOYMENT.md) for
+serving a release build.
+
+## Troubleshooting
+
+For settings check failures, missing chains or slow application creation, see [docs/FAQ.md](docs/FAQ.md).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-The **Micro Cow** is distributed under an MIT license. See
-the [LICENSE](LICENSE) for more information.
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-
-## Contact
-
-[Hasto](https://github.com/hasToDev) - [@HasToDev](https://twitter.com/HasToDev)
+Distributed under the [MIT License](LICENSE).
