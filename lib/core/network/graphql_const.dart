@@ -1,5 +1,8 @@
 // ignore_for_file: constant_identifier_names
 
+/// Asset paths for the GraphQL documents loaded by the Linera client.
+library;
+
 // ! QUERY
 const VERSION = 'assets/graphql/version.graphql';
 const CHAIN_LIST = 'assets/graphql/chain_list.graphql';
