@@ -5,6 +5,20 @@ import 'linera_response_parser.dart';
 const String errNode = 'Local node operation failed';
 const String errRegister = 'not registered by the chain during Query';
 
+String normalizeGraphQLError(String message) {
+  if (message.contains(errNode) && message.contains(errRegister)) return 'app not registered';
+  if (message.contains('HandshakeException') || message.contains('Failed host lookup')) {
+    return 'unable to connect';
+  }
+  if (message.contains('FormatException')) return 'invalid address';
+  if (message.contains('ServerException')) {
+    return 'unable to connect, make sure you entered correct address, and allow Insecure Content '
+        'on your browser setting if the address is served with HTTP protocol';
+  }
+  if (message.contains('TimeoutException')) return 'connection timeout';
+  return message;
+}
+
 class GraphQLService {
   GraphQLService._();
 
@@ -28,18 +42,7 @@ class GraphQLService {
       QueryResult result = await client.query(options).timeout(graphQLConnectionTimeout);
 
       if (result.hasException) {
-        String err = _errorHandling(result.exception!);
-        if (err.contains(errNode) && err.contains(errRegister)) err = "app not registered";
-        if (err.contains('Local node operation failed')) err = "Local node operation failed";
-        if (err.contains('HandshakeException')) err = "unable to connect";
-        if (err.contains('Failed host lookup')) err = "unable to connect";
-        if (err.contains('FormatException')) err = "invalid address";
-        if (err.contains('ServerException')) {
-          err =
-              "unable to connect, make sure you entered correct address, and allow Insecure Content on your browser setting if the address is served with HTTP protocol";
-        }
-
-        return (null, err);
+        return (null, normalizeGraphQLError(_errorHandling(result.exception!)));
       }
 
       if (result.data == null) {
@@ -48,9 +51,7 @@ class GraphQLService {
 
       return (result, null);
     } catch (e) {
-      String err = e.toString();
-      if (err.contains('TimeoutException')) err = "connection timeout";
-      return (null, err);
+      return (null, normalizeGraphQLError(e.toString()));
     }
   }
 
@@ -69,18 +70,7 @@ class GraphQLService {
       QueryResult result = await client.mutate(options).timeout(graphQLConnectionTimeout);
 
       if (result.hasException) {
-        String err = _errorHandling(result.exception!);
-        if (err.contains(errNode) && err.contains(errRegister)) err = "app not registered";
-        if (err.contains('Local node operation failed')) err = "Local node operation failed";
-        if (err.contains('HandshakeException')) err = "unable to connect";
-        if (err.contains('Failed host lookup')) err = "unable to connect";
-        if (err.contains('FormatException')) err = "invalid address";
-        if (err.contains('ServerException')) {
-          err =
-              "unable to connect, make sure you entered correct address, and allow Insecure Content on your browser setting if the address is served with HTTP protocol";
-        }
-
-        return (null, err);
+        return (null, normalizeGraphQLError(_errorHandling(result.exception!)));
       }
 
       if (result.data == null) {
@@ -89,9 +79,7 @@ class GraphQLService {
 
       return (result, null);
     } catch (e) {
-      String err = e.toString();
-      if (err.contains('TimeoutException')) err = "connection timeout";
-      return (null, err);
+      return (null, normalizeGraphQLError(e.toString()));
     }
   }
 
