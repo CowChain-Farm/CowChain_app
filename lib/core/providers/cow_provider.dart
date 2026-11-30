@@ -6,6 +6,13 @@ import 'package:graphql_flutter/graphql_flutter.dart';
 import '../network/graphql_model/get_my_cows.dart';
 import '../network/graphql_service.dart';
 
+String normalizeGraphQLAddress(String address) {
+  String uri = address.trim();
+  if (uri.contains('localhost')) uri = uri.replaceAll('localhost', '127.0.0.1');
+  if (!uri.startsWith('http://') && !uri.startsWith('https://')) uri = 'http://$uri';
+  return uri;
+}
+
 class CowProvider extends ChangeNotifier {
   GraphQLClient? client;
   GraphQLClient? appClient;
@@ -25,10 +32,7 @@ class CowProvider extends ChangeNotifier {
   int currentEpochTime = 0;
 
   void setupGraphQLClient(String serviceURI) {
-    String uri = serviceURI;
-    if (serviceURI.contains("localhost")) uri.replaceAll("localhost", "127.0.0.1");
-    if (!serviceURI.contains("http://")) uri = 'http://$uri';
-    client = GraphQLService.createGraphQlClient(uri);
+    client = GraphQLService.createGraphQlClient(normalizeGraphQLAddress(serviceURI));
   }
 
   void setupGraphQLAppClient() {
